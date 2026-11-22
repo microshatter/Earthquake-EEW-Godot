@@ -298,6 +298,8 @@ func poll_wolfx():
 					]))
 					$"../Flipping-Text-Window/VBoxContainer".add_child(msg)
 					$"../stats".add_history(intensity, 1, location, shocktime, float(magnitude), float(depth), "CENC", 8, id)
+				"jma_tsunami":
+					print("[EEW WS] Ignore disabled source: " + message_type)
 				_:
 					var msg = news_message_scene.instantiate()
 					msg.set_text(PackedStringArray([
