@@ -8,7 +8,6 @@ static var eqUrls: Dictionary = {
 	"usgsEqlist_http":
 		"https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson",
 	"wolfx_ws": ["wss://ws-api.wolfx.jp/all_eew"],
-	"fssn_ws": ["wss://fssn-api.fanstudio.tech/fssn"],
 	"whews_ws": ["wss://api.beecld.com/ws/all", "wss://api.2v8.cn/ws/all"],
 	"p2pquake_ws": ["wss://api.p2pquake.net/v2/ws"],
 };
@@ -21,16 +20,9 @@ static var seisNetUrls: Dictionary = {
 			"https://weather-kyoshin.east.edge.storage-yahoo.jp/SiteList/sitelist.json",
 		"stationData":
 			"https://weather-kyoshin.east.edge.storage-yahoo.jp/RealTimeData",
-	},
-	"kma": [
-		"wss://ws.fanstudio.tech/kma-station",
-		"wss://ws.fanstudio.hk/kma-station",
-	],
+	}
 };
 static var utilUrls: Dictionary = {
 	"geoIp": "https://api.wolfx.jp/geoip.php",
 	"ntpTime": "https://api.fanstudio.tech/tool/ntp.php",
-};
-static var typhoonUrls: Dictionary = {
-	"typhoon_http": "https://api.fanstudio.tech/we/typhoon.php",
 };

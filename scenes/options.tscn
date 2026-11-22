@@ -164,10 +164,6 @@ metadata/_tab_name = "config.tab.provider"
 layout_mode = 2
 text = "Enable Wolfx"
 
-[node name="FSSN" type="CheckBox" parent="VBoxContainer/TabContainer/Providers" unique_id=1098097584]
-layout_mode = 2
-text = "Enable FSSN"
-
 [node name="Whews" type="CheckBox" parent="VBoxContainer/TabContainer/Providers" unique_id=1029487706]
 layout_mode = 2
 text = "Enable WHEWS"

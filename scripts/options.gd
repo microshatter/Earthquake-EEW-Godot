@@ -20,7 +20,6 @@ func load_settings():
 	# Source and Providers
 	EQ_TOGGLES.load_provider()
 	$VBoxContainer/TabContainer/Providers/Wolfx.button_pressed = EQ_TOGGLES.api_enabled.get("wolfx")
-	$VBoxContainer/TabContainer/Providers/FSSN.button_pressed = EQ_TOGGLES.api_enabled.get("fssn")
 	$VBoxContainer/TabContainer/Providers/Whews.button_pressed = EQ_TOGGLES.api_enabled.get("whews")
 	$VBoxContainer/TabContainer/Providers/P2P.button_pressed = EQ_TOGGLES.api_enabled.get("p2p")
 	
@@ -53,7 +52,6 @@ func save_settings():
 	Utils.save_json_file(Utils.config_path, options, 4)
 
 	EQ_TOGGLES.api_enabled.set("wolfx", $VBoxContainer/TabContainer/Providers/Wolfx.button_pressed)
-	EQ_TOGGLES.api_enabled.set("fssn", $VBoxContainer/TabContainer/Providers/FSSN.button_pressed)
 	EQ_TOGGLES.api_enabled.set("whews", $VBoxContainer/TabContainer/Providers/Whews.button_pressed)
 	EQ_TOGGLES.api_enabled.set("p2p", $VBoxContainer/TabContainer/Providers/P2P.button_pressed)
 	EQ_TOGGLES.save_provider()
