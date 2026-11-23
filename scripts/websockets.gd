@@ -17,7 +17,6 @@ var whews_key_sent = false
 var whews_key_invalid = false
 var whews_last_invalid_key = ""
 var whews_current_key = ""
-var whews_cea_token = ""
 
 var pings = {
 	"wolfx": 0,
@@ -610,29 +609,6 @@ func poll_whews():
 							print("[EEW WS] Received from %s(WHEWS): %s" % [data_source, JSON.stringify(data)])
 				else:
 					match message_type:
-						"hello":
-							var op = Utils.load_option()
-							var app_id = op.get("whewsceaid", "")
-							var secret = op.get("whewsceasecret", "")
-							if len(secret) > 0 and len(secret) > 0:
-								var auth_payload = {
-									"type": "auth",
-									"data": {
-										"appId": app_id,
-										"appSecret": secret
-									}
-								}
-								whews.send_text(JSON.stringify(auth_payload))
-							else:
-								add_notification("Set a key for whews to recieve CEA and CEA-pr")
-						"auth_ok":
-							whews_cea_token = data.get("accessToken")
-							$"WHEWS-CEA-Auth".start(data.get("expiresIn", 600) - 60)
-							print("[EEW WS] WHEWS CEA Auth success")
-						"auth_fail":
-							var code = data.get("code")
-							var reason = data.get("message")
-							add_notification("Auth failed with code %s: %s" % [code, reason])
 						"error":
 							add_notification("WHEWS ERROR: %s" % message, 120)
 							print("[EEW WS] WHEWS ERROR:  %s" % message)
@@ -833,11 +809,3 @@ func _on_whews_pong() -> void:
 	disconnects.set("whews", 0)
 	recieved_pinged.set("whews", true)
 	recieved_time.set("whews", Time.get_ticks_msec())
-
-
-func _on_whewscea_auth_timeout() -> void:
-	var refresh_payload = {
-		"type": "refresh",
-		"data": {"accessToken": whews_cea_token}
-	}
-	whews.send_text(JSON.stringify(refresh_payload))

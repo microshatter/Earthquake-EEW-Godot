@@ -125,35 +125,6 @@ secret = true
 layout_mode = 2
 text = "config.api.get"
 
-[node name="WHEWSCEAID" type="HBoxContainer" parent="VBoxContainer/TabContainer/API Keys" unique_id=1841175407]
-visible = false
-layout_mode = 2
-alignment = 1
-
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/API Keys/WHEWSCEAID" unique_id=507147520]
-layout_mode = 2
-text = "WHEWS CEA App ID"
-
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/TabContainer/API Keys/WHEWSCEAID" unique_id=186910752]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-placeholder_text = "Enter API key here..."
-
-[node name="WHEWSCEASecret" type="HBoxContainer" parent="VBoxContainer/TabContainer/API Keys" unique_id=213617104]
-visible = false
-layout_mode = 2
-alignment = 1
-
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/API Keys/WHEWSCEASecret" unique_id=232487391]
-layout_mode = 2
-text = "WHEWS CEA App Secret"
-
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/TabContainer/API Keys/WHEWSCEASecret" unique_id=1166424339]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-placeholder_text = "Enter API key here..."
-secret = true
-
 [node name="Providers" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1737357298]
 visible = false
 layout_mode = 2

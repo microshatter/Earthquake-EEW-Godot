@@ -14,8 +14,6 @@ func load_settings():
 	$VBoxContainer/TabContainer/General/MagnitudeIntensity/MagSpinBox.value = options.get("minmagnitude", 0)
 	$VBoxContainer/TabContainer/General/MagnitudeIntensity/IntenSpinBox.value = options.get("minintensity", 5)
 	$"VBoxContainer/TabContainer/API Keys/WHEWSApi/LineEdit".text = options.get("whewsapi", "")
-	$"VBoxContainer/TabContainer/API Keys/WHEWSCEAID/LineEdit".text = options.get("whewsceaid", "")
-	$"VBoxContainer/TabContainer/API Keys/WHEWSCEASecret/LineEdit".text = options.get("whewsceasecret", "")
 	
 	# Source and Providers
 	EQ_TOGGLES.load_provider()
@@ -45,9 +43,7 @@ func save_settings():
 		"longitude": $VBoxContainer/TabContainer/General/GeoLocation/LongitudeSpinBox.value,
 		"minmagnitude": $VBoxContainer/TabContainer/General/MagnitudeIntensity/MagSpinBox.value,
 		"minintensity": $VBoxContainer/TabContainer/General/MagnitudeIntensity/IntenSpinBox.value,
-		"whewsapi": $"VBoxContainer/TabContainer/API Keys/WHEWSApi/LineEdit".text,
-		"whewsceaid": $"VBoxContainer/TabContainer/API Keys/WHEWSCEAID/LineEdit".text,
-		"whewsceasecret": $"VBoxContainer/TabContainer/API Keys/WHEWSCEASecret/LineEdit".text
+		"whewsapi": $"VBoxContainer/TabContainer/API Keys/WHEWSApi/LineEdit".text
 	}
 	Utils.save_json_file(Utils.config_path, options, 4)
 
