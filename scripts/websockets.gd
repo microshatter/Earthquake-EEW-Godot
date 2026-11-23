@@ -104,7 +104,9 @@ func connect_whews():
 	whews_key_sent = false
 	whews_key_invalid = false
 	whews_current_key = key
-	whews.connect_to_url(API_URLs.eqUrls.whews_ws[0] + "?token=%s" % key)
+	var whews_disconnects: int = disconnects.get("whews", 0)
+	var whews_conn = 0 if whews_disconnects > 5 else whews_disconnects % 2
+	whews.connect_to_url(API_URLs.eqUrls.whews_ws[whews_conn] + "?token=%s" % key)
 	$"../stats/HBox/StatContainer/sources/WHEWS".text = "WHEWS(Connecting)"
 	$"../stats/HBox/StatContainer/sources/WHEWS".add_theme_color_override("font_color", Color("ffff00"))
 	$"WHEWS-Ping".start()
