@@ -10,6 +10,7 @@ func request_wolfx():
 
 func _on_wolfx_jma_eq_request_completed(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if response_code != 200:
+		print("[EEW HTTP] Could not phase JMA earthquake list. Status: %d | Content: %s" % [response_code, body.get_string_from_utf8()])
 		return
 	var json_message = JSON.parse_string(body.get_string_from_utf8())
 	for i in range(1, 51):
@@ -30,6 +31,7 @@ func _on_wolfx_jma_eq_request_completed(_result: int, response_code: int, _heade
 
 func _on_wolfx_cenc_eq_request_completed(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if response_code != 200:
+		print("[EEW HTTP] Could not phase CENC earthquake list. Status: %d | Content: %s." % [response_code, body.get_string_from_utf8()])
 		return
 	var json_message = JSON.parse_string(body.get_string_from_utf8())
 	for i in range(1, 51):
