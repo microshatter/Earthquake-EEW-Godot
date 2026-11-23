@@ -89,4 +89,4 @@ text = "M5.0 | 10 km"
 [node name="Source" type="Label" parent="Panel/HBox/VBox/HBox" unique_id=58905895]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "CENC"
+text = "MOCK"
