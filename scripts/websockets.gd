@@ -1,7 +1,6 @@
 extends Node
 
 var wolfx = WebSocketPeer.new()
-var fssn = WebSocketPeer.new()
 var p2pq = WebSocketPeer.new()
 var whews = WebSocketPeer.new()
 
@@ -10,7 +9,6 @@ var reconnection_timer = [3, 5, 10, 30, 60]
 var news_message_scene = preload("res://scenes/newswindow.tscn")
 
 var wolfx_pinged = false
-var fssn_pinged = false
 var p2p_pinged = false
 var whews_pinged = false
 
@@ -19,32 +17,27 @@ var whews_key_sent = false
 var whews_key_invalid = false
 var whews_last_invalid_key = ""
 var whews_current_key = ""
-var whews_cea_token = ""
 
 var pings = {
 	"wolfx": 0,
-	"fssn": 0,
 	"p2p": 0,
 	"whews": 0
 }
 
 var recieved_pinged = {
 	"wolfx": false,
-	"fssn": false,
 	"p2p": false,
 	"whews": false
 }
 
 var recieved_time = {
 	"wolfx": 0,
-	"fssn": 0,
 	"p2p": 0,
 	"whews": 0
 }
 
 var disconnects = {
 	"wolfx": 0,
-	"fssn": 0,
 	"p2p": 0,
 	"whews": 0
 }
@@ -57,7 +50,6 @@ func return_ping_time_recieved(service="wolfx"):
 		return "--- ms"
 
 signal wolfx_pong()
-signal fssn_pong()
 signal p2pquake_pong()
 signal whews_pong()
 
@@ -90,15 +82,6 @@ func connect_wolfx():
 	$"../stats/HBox/StatContainer/sources/Wolfx".add_theme_color_override("font_color", Color("ffff00"))
 	$"Wolfx-Ping".start()
 
-func connect_fssn():
-	if not EQ_TOGGLES.api_enabled.get("fssn"):
-		return
-	fssn.connect_to_url(API_URLs.eqUrls.fssn_ws[0])
-	fssn_pinged = false
-	$"../stats/HBox/StatContainer/sources/FSSN".text = "FSSN(Connecting)"
-	$"../stats/HBox/StatContainer/sources/FSSN".add_theme_color_override("font_color", Color("ffff00"))
-	$"FSSN-Ping".start()
-
 func connect_whews():
 	if not EQ_TOGGLES.api_enabled.get("whews"):
 		return
@@ -120,7 +103,9 @@ func connect_whews():
 	whews_key_sent = false
 	whews_key_invalid = false
 	whews_current_key = key
-	whews.connect_to_url(API_URLs.eqUrls.whews_ws[0] + "?token=%s" % key)
+	var whews_disconnects: int = disconnects.get("whews", 0)
+	var whews_conn = 0 if whews_disconnects > 5 else whews_disconnects % 2
+	whews.connect_to_url(API_URLs.eqUrls.whews_ws[whews_conn] + "?token=%s" % key)
 	$"../stats/HBox/StatContainer/sources/WHEWS".text = "WHEWS(Connecting)"
 	$"../stats/HBox/StatContainer/sources/WHEWS".add_theme_color_override("font_color", Color("ffff00"))
 	$"WHEWS-Ping".start()
@@ -141,13 +126,6 @@ func send_wolfx_ping():
 	recieved_pinged.set("wolfx", false)
 	$"Wolfx-Ping".start()
 
-func send_fssn_ping():
-	print("[EEW WS] Sending ping")
-	fssn.send_text("ping")
-	pings.set("fssn", Time.get_ticks_msec())
-	recieved_pinged.set("fssn", false)
-	$"FSSN-Ping".start()
-
 func send_whews_ping():
 	whews.send_text("ping")
 	pings.set("whews", Time.get_ticks_msec())
@@ -164,7 +142,6 @@ func send_p2p_ping():
 func _ready() -> void:
 	EQ_TOGGLES.load_provider()
 	connect_wolfx()
-	connect_fssn()
 	connect_p2pq()
 	connect_whews()
 
@@ -298,6 +275,8 @@ func poll_wolfx():
 					]))
 					$"../Flipping-Text-Window/VBoxContainer".add_child(msg)
 					$"../stats".add_history(intensity, 1, location, shocktime, float(magnitude), float(depth), "CENC", 8, id)
+				"jma_tsunami":
+					print("[EEW WS] Ignore disabled source: " + message_type)
 				_:
 					var msg = news_message_scene.instantiate()
 					msg.set_text(PackedStringArray([
@@ -323,72 +302,6 @@ func poll_wolfx():
 		if code != -1:
 			add_notification("Connect to Wolfx Lost\n%s\nReconnect in 5s" % text, 5)
 		$"../Reconnect Timer/Wolfx".start(reconnection_timer[min(disconnects.get("wolfx") - 1, len(reconnection_timer) - 1)])
-
-func poll_fssn():
-	if $"../Reconnect Timer/FSSN".time_left > 0:
-		return
-	fssn.poll()
-	var state = fssn.get_ready_state()
-	if state == WebSocketPeer.STATE_OPEN:
-		$"../stats/HBox/StatContainer/sources/FSSN".text = "FSSN(%s)" % return_ping_time_recieved("fssn")
-		$"../stats/HBox/StatContainer/sources/FSSN".add_theme_color_override("font_color", Color("00ff00"))
-		if not fssn_pinged:
-			send_fssn_ping()
-			fssn_pinged = true
-		while fssn.get_available_packet_count():
-			# Data source is already FSSN, no need to specified
-			var packet = fssn.get_packet()
-			var message = packet.get_string_from_utf8()
-			var json_message = JSON.parse_string(message)
-			var message_type = json_message.get("type")
-			var data = json_message.get("Data", json_message.get("data", {}))
-			var hash_value = json_message.get("md5", "")
-			match message_type:
-				"pong":
-					print("[EEW WS] FSSN pong recieved!")
-					fssn_pong.emit()
-				"heartbeat":
-					print("[EEW WS] Heartbeat recieved from FSSN.")
-				"initial", "update", "query_response":
-					var id = data.get("id")
-					var shocktime = data.get("shockTime", "")
-					var latitude = data.get("latitude", 0.0)
-					var longitude = data.get("longitude", 0.0)
-					var depth = data.get("depth", 0)
-					var magnitude = data.get("magnitude", "")
-					var location = data.get("placeName", "")
-					var intensity = IntensityServices.calculate_estimated_intensity(magnitude, 0, depth, longitude)
-					if message_type == "update":
-						if magnitude >= Utils.load_option().get("minmagnitude", 0.0):
-							var msg = news_message_scene.instantiate()
-							msg.set_text(PackedStringArray([
-								tr("message.eqinfo.title") % "FSSN",
-								tr("message.eqinfo.desc") % [shocktime, location],
-								tr("message.eqinfo.info") % [location, latitude, longitude, magnitude, depth]
-							]))
-							$"../Flipping-Text-Window/VBoxContainer".add_child(msg)
-						else:
-							print("[EEW WS] Earthquake happaned in %s with magnitude %s. (FSSN)" % [location, magnitude])
-					$"../stats".add_history(intensity, 1, location, shocktime, magnitude, depth, "FSSN", 8, id)
-	
-	elif state == WebSocketPeer.STATE_CONNECTING:
-			pass
-	elif state == WebSocketPeer.STATE_CLOSING:
-		$"../stats/HBox/StatContainer/sources/FSSN".text = 'FSSN(Closing)'
-		$"../stats/HBox/StatContainer/sources/FSSN".add_theme_color_override("font_color", Color("ff8000"))
-	elif state == WebSocketPeer.STATE_CLOSED:
-		disconnects.set("fssn", disconnects.get("fssn", 0) + 1)
-		if $"FSSN-Ping".time_left > 0:
-			$"FSSN-Ping".stop()
-		$"../stats/HBox/StatContainer/sources/FSSN".text = 'FSSN(Disconnected)'
-		$"../stats/HBox/StatContainer/sources/FSSN".add_theme_color_override("font_color", Color("ff0000"))
-		var code = fssn.get_close_code()
-		var reason = fssn.get_close_reason()
-		var text = "FSSN WebSocket closed with code: %d, reason %s. Clean: %s" % [code, reason, code != -1]
-		print("[EEW WS] %s" % text)
-		if code != -1:
-			add_notification("Connect to FSSN Lost\n%s\nReconnect in 5s" % text, 5)
-		$"../Reconnect Timer/FSSN".start(reconnection_timer[min(disconnects.get("fssn") - 1, len(reconnection_timer) - 1)])
 
 func poll_whews():
 	if $"../Reconnect Timer/WHEWS".time_left > 0: # Don't pull if connection lost
@@ -696,29 +609,6 @@ func poll_whews():
 							print("[EEW WS] Received from %s(WHEWS): %s" % [data_source, JSON.stringify(data)])
 				else:
 					match message_type:
-						"hello":
-							var op = Utils.load_option()
-							var app_id = op.get("whewsceaid", "")
-							var secret = op.get("whewsceasecret", "")
-							if len(secret) > 0 and len(secret) > 0:
-								var auth_payload = {
-									"type": "auth",
-									"data": {
-										"appId": app_id,
-										"appSecret": secret
-									}
-								}
-								whews.send_text(JSON.stringify(auth_payload))
-							else:
-								add_notification("Set a key for whews to recieve CEA and CEA-pr")
-						"auth_ok":
-							whews_cea_token = data.get("accessToken")
-							$"WHEWS-CEA-Auth".start(data.get("expiresIn", 600) - 60)
-							print("[EEW WS] WHEWS CEA Auth success")
-						"auth_fail":
-							var code = data.get("code")
-							var reason = data.get("message")
-							add_notification("Auth failed with code %s: %s" % [code, reason])
 						"error":
 							add_notification("WHEWS ERROR: %s" % message, 120)
 							print("[EEW WS] WHEWS ERROR:  %s" % message)
@@ -855,13 +745,6 @@ func _process(_delta: float) -> void:
 			wolfx.close()
 			$"../stats/HBox/StatContainer/sources/Wolfx".text = "Wolfx(Disabled)"
 			$"../stats/HBox/StatContainer/sources/Wolfx".remove_theme_color_override("font_color")
-	if EQ_TOGGLES.api_enabled.get("fssn"):
-		poll_fssn()
-	else:
-		if fssn.get_ready_state() == WebSocketPeer.STATE_OPEN:
-			fssn.close()
-			$"../stats/HBox/StatContainer/sources/FSSN".text = "FSSN(Disabled)"
-			$"../stats/HBox/StatContainer/sources/FSSN".remove_theme_color_override("font_color")
 	if EQ_TOGGLES.api_enabled.get("p2p"):
 		poll_p2pq()
 	else:
@@ -881,9 +764,6 @@ func _process(_delta: float) -> void:
 func _on_wolfx_timeout() -> void:
 	connect_wolfx()
 
-func _on_fssn_timeout() -> void:
-	connect_fssn()
-
 func _on_p2p_timeout() -> void:
 	connect_p2pq()
 
@@ -897,13 +777,6 @@ func _on_wolfx_ping_timeout() -> void:
 	else:
 		wolfx.close(1000, "Connection Time Out")
 		wolfx = WebSocketPeer.new()
-
-func _on_fssn_ping_timeout() -> void:
-	if recieved_pinged.get("fssn", false):
-		send_fssn_ping()
-	else:
-		fssn.close(1000, "Connection Time Out")
-		fssn = WebSocketPeer.new()
 
 func _on_p_2p_ping_timeout() -> void:
 	if recieved_pinged.get("p2p", false):
@@ -936,17 +809,3 @@ func _on_whews_pong() -> void:
 	disconnects.set("whews", 0)
 	recieved_pinged.set("whews", true)
 	recieved_time.set("whews", Time.get_ticks_msec())
-
-
-func _on_whewscea_auth_timeout() -> void:
-	var refresh_payload = {
-		"type": "refresh",
-		"data": {"accessToken": whews_cea_token}
-	}
-	whews.send_text(JSON.stringify(refresh_payload))
-
-
-func _on_fssn_pong() -> void:
-	disconnects.set("fssn", 0)
-	recieved_pinged.set("fssn", true)
-	recieved_time.set("fssn", Time.get_ticks_msec())

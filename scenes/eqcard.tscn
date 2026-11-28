@@ -75,7 +75,7 @@ custom_minimum_size = Vector2(0, 40)
 custom_maximum_size = Vector2(-1, 40)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "UTC+9"
+text = "(+9)"
 
 [node name="HBox" type="HBoxContainer" parent="Panel/HBox/VBox" unique_id=2140202400]
 layout_mode = 2
@@ -89,4 +89,4 @@ text = "M5.0 | 10 km"
 [node name="Source" type="Label" parent="Panel/HBox/VBox/HBox" unique_id=58905895]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "CENC"
+text = "MOCK"
