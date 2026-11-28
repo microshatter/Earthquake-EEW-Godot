@@ -26,6 +26,7 @@ config.tab.sources,Sources,情报源,情報源
 general.latitude,Latitude,纬度,緯度
 general.longitude,Longitude,经度,経度
 general.language,Language,语言,言語
+general.shindo,Shindo,震度,震度
 
 # General Tab
 config.general.locate,Locate Using IP,使用IP定位,IPで位置情報を取得
