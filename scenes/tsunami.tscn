@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bawpo1vqgojiy"]
+
+[node name="Tsunami" type="Control" unique_id=1749612030]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bgcolor" type="ColorRect" parent="." unique_id=2139792635]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6627451, 0, 1, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=946692988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="Label" parent="VBoxContainer" unique_id=1428056189]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "大津波警報"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=2145046503]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MarginContainer" unique_id=197418360]
+layout_mode = 2
