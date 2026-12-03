@@ -391,7 +391,7 @@ func poll_whews():
 							var depth = data.depth
 							if depth == null:
 								depth = 0
-							var warnarea = data.warningAreas
+							var warnarea = data.get("warningAreas", [])
 							var wa_str: Array[String] = []
 							for i in warnarea:
 								wa_str.append(i.name)
