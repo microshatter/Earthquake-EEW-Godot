@@ -4,6 +4,8 @@ extends VBoxContainer
 var max_list = 100
 
 func add_history(intensity, mode: int, location: String, datetime: String, magnitude: float, depth: float, source: String, offset: int = 0, id: String = ""):
+	if intensity == null:
+		intensity = -1
 	var found = false
 	datetime = datetime.replace("/", "-")
 	if len(id) > 0:
