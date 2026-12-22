@@ -216,7 +216,7 @@ func poll_wolfx():
 					]))
 					if len(tsunami_info) > 0:
 						msg.add_text(tsunami_info)
-					msg.add_text("地震発生場所：%s | 緯度：%s | 経度：%s\nマグニチュード%s | 震源の深さ：%s" % [location, latitude, longitude, magnitude, depth])
+					msg.add_text("地震発生場所：%s | 緯度：%s | 経度：%s\nマグニチュード%s | 震源の深さ：%s\n今回の地震の最大震度%s" % [location, latitude, longitude, magnitude, depth, intensity])
 					$"../Flipping-Text-Window/VBoxContainer".add_child(msg)
 					$"../stats".add_history(intensity, 0, location, eqtime_full, float(magnitude), float(depth), "JMA", 9, id)
 				"cenc_eew", "cq_eew", "fj_eew", "sc_eew":
@@ -271,7 +271,7 @@ func poll_wolfx():
 					msg.set_text(PackedStringArray([
 						"中国地震局地震情报(Wolfx)\nChina Earthquake Networks Center Earthquake Report\n以下内容将使用中文 The follow content will using Chinese",
 						"%s\n在%s发生了地震" % [shocktime, location],
-						"震源: %s | 纬度: %s | 经度: %s\nM%s | 深度: %s" % [location, latitude, longitude, magnitude, depth]
+						"震源: %s | 纬度: %s | 经度: %s\nM%s | 深度: %s\n本次地震最大烈度%s" % [location, latitude, longitude, magnitude, depth, data.intensity]
 					]))
 					$"../Flipping-Text-Window/VBoxContainer".add_child(msg)
 					$"../stats".add_history(intensity, 1, location, shocktime, float(magnitude), float(depth), "CENC", 8, id)
@@ -530,7 +530,7 @@ func poll_whews():
 							]))
 							if len(info) > 0:
 								msg.add_text(info)
-							msg.add_text("地震発生場所：%s | 緯度：%s | 経度：%s\nマグニチュード%s | 震源の深さ：%s km" % [location, latitude, longitude, magnitude, depth])
+							msg.add_text("地震発生場所：%s | 緯度：%s | 経度：%s\nマグニチュード%s | 震源の深さ：%s km\n今回の地震の最大震度%s" % [location, latitude, longitude, magnitude, depth, intensity])
 							$"../Flipping-Text-Window/VBoxContainer".add_child(msg)
 							$"../stats".add_history(intensity, 0, location, eqtime, float(magnitude), float(depth), data_source, 9, id)
 						"cwa":
