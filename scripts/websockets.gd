@@ -551,7 +551,7 @@ func poll_whews():
 							]))
 							$"../Flipping-Text-Window/VBoxContainer".add_child(msg)
 							$"../stats".add_history(intensity, 0, location, shocktime, magnitude, depth, data_source, 8, id)
-						"kma": 
+						"kma":
 							var id = data.get("id", "")
 							var shocktime = data.shockTime
 							var location = data.placeName
