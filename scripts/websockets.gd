@@ -476,14 +476,14 @@ func poll_whews():
 							$"../EEW-Popup-Window".send_eew(eew_header, eew_title, eew_desc, shocktime, distance, depth, local_intensity, reports, final_report, 8)
 						"kma_eew":
 							var shocktime = data.shockTime
-							var location = data.placeNameKo
+							var location = data.get("placeName", "")
 							var latitude = data.latitude
 							var longitude = data.longitude
 							var magnitude = data.magnitude
 							var depth = data.depth
 							if depth == null:
 								depth = 0
-							var warnarea = data.maxAreasZh
+							var warnarea = data.get("maxIntensityArea", "")
 							var w: String
 							if len(warnarea) > 0:
 								w = "  ".join(warnarea)
@@ -560,7 +560,7 @@ func poll_whews():
 							var magnitude = data.magnitude
 							var depth = data.depth
 							var distance = get_distance_from_source(latitude, longitude)
-							var int_raw = data.get("maxIntensity")
+							var int_raw = data.get("intensity")
 							var intensity
 							if int_raw == null:
 								intensity = IntensityServices.calculate_estimated_intensity(magnitude, distance, depth, longitude)
