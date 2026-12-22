@@ -563,7 +563,7 @@ func poll_whews():
 							var int_raw = data.get("maxIntensity")
 							var intensity
 							if int_raw == null:
-								IntensityServices.calculate_estimated_intensity(magnitude, distance, depth, longitude)
+								intensity = IntensityServices.calculate_estimated_intensity(magnitude, distance, depth, longitude)
 							else:
 								intensity = IntensityServices.kma_scale_to_intensity(int_raw)
 							if magnitude >= Utils.load_option().get("minmagnitude", 0.0):
