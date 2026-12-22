@@ -234,6 +234,9 @@ theme_override_font_sizes/font_size = 32
 text = "main_window.tsunami"
 horizontal_alignment = 1
 
+[node name="actives" type="VBoxContainer" parent="stats/HBox/StatContainer/Tsunami" unique_id=878918778]
+layout_mode = 2
+
 [node name="QuickActions" type="HBoxContainer" parent="stats" unique_id=145881315]
 layout_mode = 2
 alignment = 1
